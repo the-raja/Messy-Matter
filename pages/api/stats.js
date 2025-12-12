@@ -1,12 +1,24 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'fs'
+import path from 'path'
+import { getDb } from '../../lib/mongodb'
 
 const file = path.join(process.cwd(), 'data', 'feedback.json')
 
-export default function handler(req, res) {
+async function readJson() {
   const raw = fs.readFileSync(file, 'utf8')
-  const data = JSON.parse(raw)
-  const feedback = data.feedback || []
+  return JSON.parse(raw)
+}
+
+export default async function handler(req, res) {
+  const db = await getDb()
+  let feedback = []
+
+  if (db) {
+    feedback = await db.collection('feedback').find().toArray()
+  } else {
+    const data = await readJson()
+    feedback = data.feedback || []
+  }
 
   const byMeal = {}
   feedback.forEach(f => {

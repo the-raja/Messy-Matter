@@ -54,12 +54,6 @@ export default function Dashboard(){
     }
   }, [chartKey])
 
-  if (checkingAuth) return (
-    <div className="container">
-      <div className="card">Checking authentication...</div>
-    </div>
-  )
-
   if (!authed) return (
     <div className="container">
       <div className="card">
