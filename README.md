@@ -14,7 +14,12 @@ Open http://localhost:3000
 Warden dashboard: http://localhost:3000/dashboard (demo password: warden123)
 
 Features:
-- Display weekly/daily menu
-- Submit rating (1-5) for each meal and feedback (anonymous or named)
-- Warden dashboard: average ratings, recent complaints, meal-wise comparison, and menu edit
+
+Cookie note for Vercel:
+
+- The app uses an HttpOnly cookie (`warden`) for Warden login state. In production the cookie is set with `Secure; SameSite=Lax` so it will work correctly when the app is served over HTTPS on Vercel. Local development uses an insecure cookie (no `Secure`) so you can test on `http://localhost`.
+
+Service-role key (optional):
+
+- If you want to perform privileged server-side operations (bypass RLS or perform admin tasks), add `SUPABASE_SERVICE_ROLE_KEY` to your Vercel environment variables and use it only in server-side code. Do NOT expose the service role key to the browser.
 

@@ -2,7 +2,11 @@
   "week": {
     "monday": {
       "breakfast": [
-        "Rice"
+        "Rice",
+        "Dal",
+        "Salad",
+        "Chapati",
+        "Icecream"
       ],
       "lunch": [
         "Rice",
