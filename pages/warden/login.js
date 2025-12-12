@@ -1,38 +1,81 @@
-import React, {useState} from 'react'
-import { useRouter } from 'next/router'
+import React, { useState } from "react";
+import { useRouter } from "next/router";
 
-export default function WardenLogin(){
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
-  const router = useRouter()
+export default function WardenLogin() {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
-  async function submit(e){
-    e.preventDefault()
-    setLoading(true)
-    setError('')
-    try{
-      const res = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password }), credentials:'same-origin' })
-      const json = await res.json()
-      if (res.ok && json.success) router.push('/dashboard')
-      else setError('Invalid password')
-    }catch(err){ setError('Network error') }
-    setLoading(false)
+  async function submit(e) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+        credentials: "same-origin",
+      });
+
+      const json = await res.json();
+
+      if (res.ok && json.success) {
+        router.push("/dashboard");
+      } else {
+        setError("Invalid password");
+      }
+    } catch (err) {
+      setError("Network error. Try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <div className="container">
-      <div className="card">
-        <h2>Warden Login</h2>
-        <form onSubmit={submit} style={{display:'flex',flexDirection:'column',gap:8}}>
-          <input placeholder="Password" type="password" value={password} onChange={e=>setPassword(e.target.value)} />
-          {error && <div style={{color:'crimson'}}>{error}</div>}
-          <div style={{display:'flex',gap:8}}>
-            <button className="btn" type="submit" disabled={loading}>{loading ? 'Checking...' : 'Login'}</button>
-            <a className="btn alt" href="/">Public View</a>
-          </div>
+    <div className="warden-bg">
+      <div className="warden-card">
+        <img
+          src="/logo.png"
+          alt="Messy Matters"
+          className="warden-logo"
+        />
+
+        <h2>
+          Warden <span>Access</span>
+        </h2>
+        <p className="warden-sub">Authorized personnel only</p>
+
+        <form onSubmit={submit} className="warden-form">
+          <input
+            type="password"
+            placeholder="Enter password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="glass-input"
+          />
+
+          {error && <div className="error-text">{error}</div>}
+
+          <button
+            className="submit-btn"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Checking…" : "Login"}
+          </button>
+
+          <button
+            type="button"
+            className="btn alt full"
+            onClick={() => router.push("/menu")}
+          >
+            ← Public View
+          </button>
         </form>
       </div>
     </div>
-  )
+  );
 }

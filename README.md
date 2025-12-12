@@ -1,60 +1,86 @@
-# Messy Matters — Smart Hostel Mess Feedback & Menu Viewer
+# Messy Matters – Smart Hostel Mess Feedback & Menu Viewer
 
-Quick demo Next.js app for collecting mess feedback and showing an admin dashboard.
+---
 
-Run locally:
+## Problem Statement
 
-```bash
-npm install
-npm run dev
-```
+Hostel students often complain about mess food quality, monotonous menus, or sudden menu changes.  
+Currently, this feedback is scattered across informal channels such as group chats or verbal complaints, which makes it unstructured and difficult for wardens or mess staff to analyze and act upon.
 
-Open http://localhost:3000
+To improve food quality, transparency, and accountability, the Hostel Committee requires a **simple digital system** to collect feedback and present insights in a structured manner.
 
-Warden dashboard: http://localhost:3000/dashboard (demo password: warden123)
+---
 
-Features:
-- Display weekly/daily menu
-- Submit rating (1-5) for each meal and feedback (anonymous or named)
-- Warden dashboard: average ratings, recent complaints, meal-wise comparison, and menu edit
+## Objective
 
-Database (MongoDB Atlas) and Vercel
--------------------------------
+To build a **Smart Mess Feedback & Menu Portal** that enables students to share feedback easily and helps wardens analyze mess performance efficiently.
 
-This app uses the local JSON files in `data/` by default. For deployment (Vercel) or to persist data across instances, configure a MongoDB database (MongoDB Atlas) and set the following environment variables in Vercel:
+---
 
-- `MONGODB_URI` — your connection string (including user & password)
-- `MONGODB_DB` — optional DB name (defaults to `messy-matters`)
+## Solution Overview
 
-To run locally with a DB, create a `.env.local` with:
+**Messy Matters** is a web-based application designed to provide a centralized platform where:
 
-```
-MONGODB_URI=<your-connection-string>
-MONGODB_DB=messy-matters
-```
+- Students can view mess menus and submit feedback.
+- Wardens can monitor ratings, complaints, and meal-wise performance.
+- Menu updates can be managed digitally in real time.
 
-The app automatically falls back to `data/feedback.json` and `data/menu.json` if `MONGODB_URI` is not set.
+---
 
-Quick setup (MongoDB Atlas)
-1. Create a free MongoDB Atlas account and a cluster.
-2. Create a database user and a password.
-3. Allow your IP address to access the cluster (or use 0.0.0.0/0 for quick test).
-4. Get the connection string (replace <password> and <dbname>), and set `MONGODB_URI` in Vercel.
-5. Use `MONGODB_DB=messy-matters` or your chosen DB name.
-6. Optionally import `data/feedback.json` and `data/menu.json` into Atlas collections `feedback` and `menu` (create a single `menu` doc with `_id: "menu"` and the file body as `data`).
+## Features
 
-To import the included sample data from your machine, run:
+### Student Side
+- Display of **daily and weekly mess menu**
+- Meal-wise rating system:
+  - Breakfast
+  - Lunch
+  - Snacks
+  - Dinner
+- Feedback submission with:
+  - Anonymous option
+  - Named submission option
+- Simple and user-friendly interface
 
-```bash
-MONGODB_URI="<your-conn>" MONGODB_DB="messy-matters" npm run import:data
-```
+---
 
-Deploying to Vercel
-1. Push to your repo and create a Vercel project.
-2. In your Project Settings > Environment Variables, add `MONGODB_URI` and `MONGODB_DB`.
-3. Deploy — API routes will use the DB when the env vars are present.
+### Warden / Mess Staff Dashboard
+- Secure warden login
+- Dashboard to view:
+  - Average meal ratings
+  - Frequent complaints
+  - Meal-wise comparison
+- Menu update functionality
+- Clear separation between public view and admin view
 
-Notes
-- The app falls back to the local `data/` files when `MONGODB_URI` is not set, so you can run locally without a DB.
-- Vercel serverless functions require an external DB for persistence; local JSON files won't persist on serverless instances.
+---
 
+## Benefits
+
+- Provides structured and organized feedback
+- Encourages honest feedback through anonymity
+- Helps wardens make data-driven decisions
+- Improves food quality and student satisfaction
+- Eliminates dependency on informal complaint channels
+
+---
+
+## Technology Stack
+
+- Frontend: Next.js, React
+- Backend: Next.js API Routes
+- Database: MongoDB Atlas (with local JSON fallback)
+- Data Visualization: Chart.js
+- Deployment: Vercel
+
+---
+
+## Conclusion
+
+**Messy Matters** offers a practical and scalable solution for hostel mess management by transforming unstructured complaints into actionable insights, thereby improving transparency, efficiency, and overall dining experience.
+
+---
+
+## Developed By
+
+**TEAM BOTIFY**  
+Hack-A-Bot Hackathon
